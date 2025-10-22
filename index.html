@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wFe hangover - wFe shmr</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Matrix Rain Effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .matrix-column {
+            position: absolute;
+            top: -100px;
+            color: #ff0000;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            animation: matrix-fall linear infinite;
+        }
+
+        @keyframes matrix-fall {
+            0% {
+                transform: translateY(-100px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% {
+                transform: translate(0);
+            }
+            20% {
+                transform: translate(-2px, 2px);
+            }
+            40% {
+                transform: translate(-2px, -2px);
+            }
+            60% {
+                transform: translate(2px, 2px);
+            }
+            80% {
+                transform: translate(2px, -2px);
+            }
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(45deg, #000, #111);
+            border-bottom: 2px solid #808080;
+        }
+
+        .title {
+            font-size: 3rem;
+            color: #ffffff;
+            text-shadow: 0 0 10px #ffffff;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                text-shadow: 0 0 10px #ffffff;
+            }
+            50% {
+                text-shadow: 0 0 20px #ffffff, 0 0 30px #ffffff;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #808080;
+            margin-bottom: 0.5rem;
+        }
+
+        .hacker-tag {
+            color: #ff0000;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .nav {
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: #ff0000;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid #ff0000;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .nav-link:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 2rem;
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            text-shadow: 0 0 5px #ffffff;
+        }
+
+        /* Character Grid */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .character-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #ff0000;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 0, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .character-card:hover::before {
+            left: 100%;
+        }
+
+        .character-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .character-image:hover {
+            transform: scale(1.1);
+            border-color: #ff0000;
+            box-shadow: 0 0 15px #ff0000;
+            filter: brightness(1.2) contrast(1.1);
+        }
+
+        /* GIF Animation Effects */
+        .character-image {
+            animation: gif-glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes gif-glow {
+            0% {
+                filter: hue-rotate(0deg) brightness(1);
+            }
+            100% {
+                filter: hue-rotate(20deg) brightness(1.1);
+            }
+        }
+
+        /* Loading animation for GIFs */
+        .character-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(128, 128, 128, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .character-card:hover .character-image::before {
+            opacity: 1;
+        }
+
+        .character-name {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .character-description {
+            color: #808080;
+            font-size: 0.9rem;
+        }
+
+        /* Terminal Effect */
+        .terminal {
+            background: #000;
+            border: 1px solid #808080;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .terminal-header {
+            background: #333;
+            padding: 0.5rem;
+            margin: -1rem -1rem 1rem -1rem;
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+
+        .terminal-dot.red { background: #ff0000; }
+        .terminal-dot.yellow { background: #ffff00; }
+        .terminal-dot.green { background: #808080; }
+
+        .terminal-text {
+            color: #ff0000;
+            line-height: 1.5;
+        }
+
+        .cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.9);
+            border-top: 1px solid #333;
+            margin-top: 3rem;
+        }
+
+        .footer-text {
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .loading-text {
+            color: #ff0000;
+            font-size: 2rem;
+            animation: loading-pulse 1s infinite;
+        }
+
+        @keyframes loading-pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-text">wFe hangover Loading...</div>
+    </div>
+
+    <!-- Matrix Rain Effect -->
+    <div class="matrix-rain" id="matrixRain"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1 class="title glitch" style="color: #00ff00; font-size: 4rem; font-weight: bold; text-shadow: 0 0 20px #00ff00;">DATA!BASSE!</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="#home" class="nav-link">Hell!</a></li>
+            <li class="nav-item"><a href="#characters" class="nav-link">Hell!</a></li>
+            <li class="nav-item"><a href="#hollows" class="nav-link">Hell!</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <h2 class="section-title">Welcome to wFe</h2>
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                </div>
+                <div class="terminal-text">
+                    <div>wFe shmr@wFe-hangover:~$ sudo access_wFe</div>
+                    <div>Password: ********</div>
+                    <div>Access granted. Welcome to wFe Universe.</div>
+                    <div>Initializing wFe database...</div>
+                    <div>Loading wFe profiles...</div>
+                    <div>System ready. <span class="cursor">_</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Characters Section -->
+        <section id="characters" class="section">
+            <h2 class="section-title">wFe hangover</h2>
+            <div class="character-grid">
+                <div class="character-card">
+                    <img src="images/9a734151bb5f070e4f594472999531fa.gif" alt="????" class="character-image">
+                    <h3 class="character-name" style="color: #00ff00; font-size: 1.5rem; font-weight: bold;">????</h3>
+                </div>
+                <div class="character-card">
+                    <img src="images/154385.gif" alt="????" class="character-image">
+                    <h3 class="character-name" style="color: #00ff00; font-size: 1.5rem; font-weight: bold;">????</h3>
+                </div>
+                <div class="character-card">
+                    <img src="images/animesher.com_bleach-gif-ichigo-kurosaki-1860275.gif" alt="????" class="character-image">
+                    <h3 class="character-name" style="color: #00ff00; font-size: 1.5rem; font-weight: bold;">????</h3>
+                </div>
+                <div class="character-card">
+                    <img src="images/ichigo-manga-animation.gif" alt="????" class="character-image">
+                    <h3 class="character-name" style="color: #00ff00; font-size: 1.5rem; font-weight: bold;">????</h3>
+                </div>
+                <div class="character-card">
+                    <img src="images/jB8PbNl.gif" alt="????" class="character-image">
+                    <h3 class="character-name" style="color: #00ff00; font-size: 1.5rem; font-weight: bold;">????</h3>
+                </div>
+                <div class="character-card">
+                    <img src="images/28f598a102073e143bc579d6e43998e8b1ff4f5f_hq.gif" alt="????" class="character-image">
+                    <h3 class="character-name" style="color: #00ff00; font-size: 1.5rem; font-weight: bold;">????</h3>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Hollows Section -->
+        <section id="hollows" class="section">
+            <h2 class="section-title">wFe hangover</h2>
+            <div class="character-grid">
+                <div class="character-card">
+                    <img src="images/28f598a102073e143bc579d6e43998e8b1ff4f5f_hq.gif" alt="????" class="character-image">
+                    <h3 class="character-name" style="color: #00ff00; font-size: 1.5rem; font-weight: bold;">????</h3>
+                </div>
+                <div class="character-card">
+                    <img src="images/8c7928d98db24d4936879a9882699767.gif" alt="????" class="character-image">
+                    <h3 class="character-name" style="color: #00ff00; font-size: 1.5rem; font-weight: bold;">????</h3>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">© 2024 wFe hangover - Hacked by wFe shmr | wFe Database</p>
+    </footer>
+
+    <script>
+        // Matrix Rain Effect
+        function createMatrixRain() {
+            const matrixRain = document.getElementById('matrixRain');
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()_+-=[]{}|;:,.<>?';
+            
+            for (let i = 0; i < 50; i++) {
+                const column = document.createElement('div');
+                column.className = 'matrix-column';
+                column.style.left = Math.random() * 100 + '%';
+                column.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                column.style.animationDelay = Math.random() * 2 + 's';
+                
+                let text = '';
+                for (let j = 0; j < 20; j++) {
+                    text += characters.charAt(Math.floor(Math.random() * characters.length)) + '<br>';
+                }
+                column.innerHTML = text;
+                
+                matrixRain.appendChild(column);
+            }
+        }
+
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading').style.display = 'none';
+            }, 2000);
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Glitch Effect on Title
+        setInterval(function() {
+            const title = document.querySelector('.title');
+            if (Math.random() < 0.1) {
+                title.classList.add('glitch');
+                setTimeout(() => title.classList.remove('glitch'), 200);
+            }
+        }, 100);
+
+        // Initialize Matrix Rain
+        createMatrixRain();
+
+        // Terminal Typing Effect
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Add some interactive effects
+        document.querySelectorAll('.character-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05) rotateY(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) rotateY(0deg)';
+            });
+        });
+
+        // Random glitch effects
+        setInterval(function() {
+            const elements = document.querySelectorAll('.character-card, .terminal');
+            const randomElement = elements[Math.floor(Math.random() * elements.length)];
+            randomElement.style.filter = 'hue-rotate(' + Math.random() * 180 + 'deg)';
+            setTimeout(() => {
+                randomElement.style.filter = 'none';
+            }, 100);
+        }, 3000);
+
+        // GIF Loading optimization
+        function optimizeGifLoading() {
+            const images = document.querySelectorAll('.character-image');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.opacity = '1';
+                    this.style.transform = 'scale(1)';
+                });
+                
+                img.addEventListener('error', function() {
+                    this.src = 'https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif';
+                });
+            });
+        }
+
+        // Initialize GIF effects
+        optimizeGifLoading();
+
+        // Add random GIF effects
+        setInterval(function() {
+            const images = document.querySelectorAll('.character-image');
+            const randomImage = images[Math.floor(Math.random() * images.length)];
+            randomImage.style.animation = 'none';
+            setTimeout(() => {
+                randomImage.style.animation = 'gif-glow 3s ease-in-out infinite alternate';
+            }, 100);
+        }, 5000);
+    </script>
+</body>
+</html>
